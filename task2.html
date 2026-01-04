@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact & To-Do Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        /* Navbar */
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4b45d3;
+        }
+
+        .todo-box {
+            background: #c7e6c7;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: white;
+            margin: 5px 0;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 4px;
+        }
+
+        .delete {
+            color: red;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Contact</a>
+    <a href="#">To-Do List</a>
+</nav>
+
+<div class="container">
+
+    <!-- Contact Form -->
+    <div class="card">
+        <h2>Contact Form</h2>
+
+        <form>
+            <input type="text" placeholder="Enter your name">
+            <input type="email" placeholder="Enter your email">
+            <textarea placeholder="Your message"></textarea>
+
+            <!-- ALERT BUTTON FIXED HERE -->
+            <button type="button" onclick="alert('Form submitted successfully')">Submit</button>
+        </form>
+    </div>
+
+    <!-- To-Do List -->
+    <div class="card todo-box">
+        <h2>To-Do List</h2>
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <button type="button" onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+    function addTask() {
+        let taskInput = document.getElementById("taskInput");
+        let taskText = taskInput.value;
+
+        if (taskText === "") {
+            alert("Please enter a task");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.innerHTML = taskText + 
+            "<span class='delete' onclick='removeTask(this)'> DELETE </span>";
+
+        document.getElementById("taskList").appendChild(li);
+        taskInput.value = "";
+    }
+
+    function removeTask(element) {
+        element.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>
